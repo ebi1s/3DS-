@@ -16,13 +16,13 @@ jobs:
 
       - name: Build
         run: |
-          cp -r /opt/devkitpro/examples/3ds/templates/application build
-          cp main.c build/source/main.c
-          cd build
+          cp -r /opt/devkitpro/examples/3ds/templates/application browser
+          cp main.c browser/source/main.c
+          cd browser
           sed -i 's/^LIBS.*/LIBS := -lcitro2d -lcitro3d -lctru -lm/' Makefile
           make
 
       - uses: actions/upload-artifact@v4
         with:
           name: browser-3dsx
-          path: build/*.3dsx
+          path: browser/*.3dsx
